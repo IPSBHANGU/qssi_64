@@ -6,13 +6,15 @@
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-a-branchprot
 TARGET_CPU_ABI := arm64-v8a
-TARGET_CPU_ABI2 :=
 TARGET_CPU_VARIANT := generic
 
 TARGET_HW_DISK_ENCRYPTION := true
 TARGET_HW_DISK_ENCRYPTION_PERF := true
 
 BOARD_SECCOMP_POLICY := device/qcom/$(TARGET_BOARD_PLATFORM)/seccomp
+
+# KEYSTONE(Ic836751e4b689216fe7f1fb8032542ecf1b96308,b/320732555)
+# BOARD_SYSTEMSDK_VERSIONS:= $(SHIPPING_API_LEVEL)
 
 TARGET_NO_BOOTLOADER := true
 TARGET_USES_UEFI := true
@@ -69,6 +71,8 @@ TARGET_NO_RPC := true
 
 TARGET_PLATFORM_DEVICE_BASE := /devices/soc.0/
 TARGET_INIT_VENDOR_LIB := libinit_msm
+
+TARGET_DYNAMIC_64_32_MEDIASERVER := true
 
 #Disable appended dtb.
 TARGET_KERNEL_APPEND_DTB := false
@@ -143,7 +147,7 @@ BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := system system_ext product
 BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 6438256640
 BOARD_EXT4_SHARE_DUP_BLOCKS := true
 ifeq ($(ENABLE_AB), true)
-AB_OTA_PARTITIONS ?= system system_ext product vbmeta_system pvmfw
+AB_OTA_PARTITIONS ?= system system_ext product vbmeta_system
 endif
 endif
 ###### Dynamic Partition Handling ####

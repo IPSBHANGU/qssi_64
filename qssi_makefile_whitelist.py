@@ -31,6 +31,7 @@ FAILED_FILEPATHS_WHITELIST = {
 
 SHELL_WHITELIST = {
     "device/qcom/sepolicy/SEPolicy.mk",
+    "device/qcom/common/init/Android.mk",
     "vendor/qcom/defs/product-defs/system/wigig-product.mk",
     "vendor/qcom/proprietary/common/create_files.mk",
     "vendor/qcom/proprietary/commonsys/openclwrapper/Android.mk",
@@ -38,9 +39,12 @@ SHELL_WHITELIST = {
 
 RM_WHITELIST = {
     "vendor/qcom/proprietary/common/scripts/Android.mk",
+    "vendor/qcom/props/common/kalama/Android.mk",
 }
 
-LOCAL_COPY_HEADERS_WHITELIST = {}
+LOCAL_COPY_HEADERS_WHITELIST = {
+    "vendor/qcom/props/graphite/Android.mk",
+}
 
 DATETIME_WHITELIST = {}
 
@@ -48,6 +52,11 @@ TARGET_PRODUCT_WHITELIST = {
     "vendor/qcom/opensource/core-utils/build/AndroidBoardCommon.mk",
     "vendor/qcom/opensource/core-utils/build/build.sh",
     "vendor/qcom/opensource/core-utils/build/build_image_standalone.py",
+    "vendor/qcom/props/scripts/release_build.sh",
+    "vendor/qcom/props/placeholder/avb.mk",
+    "vendor/qcom/props/common/config/device-vendor.mk",
+    "vendor/qcom/props/common/config/device-vendor-qssi.mk",
+    "vendor/qcom/props/common/vendorsetup.sh",
 }
 
 RECURSIVE_WHITELIST = {}
@@ -59,6 +68,7 @@ FOREACH_WHITELIST = {
     "vendor/qcom/proprietary/common/config/device-vendor-qssi.mk",
     "vendor/qcom/proprietary/common/config/device-vendor-SDM845-pureAOSP.mk",
     "vendor/qcom/proprietary/common-noship/build/generate_extra_images_prop.mk",
+    "vendor/qcom/props/placeholder/avb.mk"
 }
 
 MACRO_WHITELIST = {

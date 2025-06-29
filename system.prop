@@ -14,8 +14,9 @@ persist.rild.nitz_short_ons_1=
 persist.rild.nitz_short_ons_2=
 persist.rild.nitz_short_ons_3=
 ril.subscription.types=NV,RUIM
-# Set network mode to (NR_LTE_GSM_WCDMA, NR_LTE_GSM_WCDMA) for 8+8 mode device on DSDS mode
-ro.telephony.default_network=26,26
+DEVICE_PROVISIONED=1
+# Set network mode to (NR_LTE_TDSCDMA_CDMA_EVDO_GSM_WCDMA, NR_LTE_TDSCDMA_CDMA_EVDO_GSM_WCDMA) for 8+8 mode device on DSDS mode
+ro.telephony.default_network=33,33
 
 dalvik.vm.heapsize=36m
 dalvik.vm.dex2oat64.enabled=true
@@ -137,10 +138,10 @@ ro.kernel.qemu.gles=0
 qemu.hw.mainkeys=0
 
 #Expose aux camera for below packages
-vendor.camera.aux.packagelist=org.codeaurora.snapcam
+#vendor.camera.aux.packagelist=org.codeaurora.snapcam
 
 #Add snapcam in privapp list
-persist.vendor.camera.privapp.list=org.codeaurora.snapcam
+#persist.vendor.camera.privapp.list=org.codeaurora.snapcam
 
 #enable IZat OptInApp overlay
 persist.vendor.overlay.izat.optin=rro
@@ -165,5 +166,5 @@ arm64.memtag.process.system_server=off
 # Disable blur on app launch
 ro.launcher.blur.appLaunch=0
 
-#System Enable QCOM enhanced feature
-ro.vendor.qti.va_aosp.support=1
+# Enable FMD mode
+ro.bluetooth.finder.supported=true
